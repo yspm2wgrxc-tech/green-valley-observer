@@ -216,11 +216,7 @@
     gap: 60px;
     border-bottom: 1px solid var(--rule);
   }
-  .hero-lead {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-  }
+  
   .hero-eyebrow {
     font-family: 'Oswald', sans-serif;
     font-size: 11px;
@@ -281,9 +277,6 @@
   .hero-meta strong { color: var(--ink); font-weight: 600; }
 
   .hero-side {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
   }
   .hero-photo {
     aspect-ratio: 4/5;
@@ -302,28 +295,6 @@
     color: var(--ink-soft);
     line-height: 1.5;
   }
-
-  @keyframes reveal {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ============ REVEAL-ON-SCROLL BASE ============ */
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal.in {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal[data-delay="1"] { transition-delay: 0.15s; }
-  .reveal[data-delay="2"] { transition-delay: 0.3s; }
-  .reveal[data-delay="3"] { transition-delay: 0.45s; }
-  .reveal[data-delay="4"] { transition-delay: 0.6s; }
-  .reveal[data-delay="5"] { transition-delay: 0.75s; }
 
   /* ============ STATS BAR ============ */
   .stats {
@@ -526,21 +497,7 @@
   .story-card {
     padding-top: 20px;
     border-top: 3px solid var(--ink);
-    opacity: 0;
-    transform: translateY(40px);
   }
-  .story-card.in {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                border-top-color 0.3s;
-  }
-  .story-card[data-delay="1"].in { transition-delay: 0.1s; }
-  .story-card[data-delay="2"].in { transition-delay: 0.2s; }
-  .story-card[data-delay="3"].in { transition-delay: 0.3s; }
-  .story-card[data-delay="4"].in { transition-delay: 0.4s; }
-  .story-card[data-delay="5"].in { transition-delay: 0.5s; }
   .story-card:hover { border-top-color: var(--accent); }
   .story-card-wide { grid-column: span 8; }
   .story-card-narrow { grid-column: span 4; }
@@ -656,18 +613,7 @@
   .column {
     padding-top: 24px;
     border-top: 3px solid var(--ink);
-    opacity: 0;
-    transform: translateY(40px);
   }
-  .column.in {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                border-top-color 0.3s;
-  }
-  .column[data-delay="1"].in { transition-delay: 0.1s; }
-  .column[data-delay="2"].in { transition-delay: 0.2s; }
   .column:hover { border-top-color: var(--accent); }
   .column-kicker {
     font-family: 'Oswald', sans-serif;
@@ -976,7 +922,6 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
-    .reveal, .hero-lead, .hero-side { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -1050,23 +995,23 @@
 <!-- ============ STATS ============ -->
 <!-- EDIT: three standout numbers from the top story. Counter animates on scroll. -->
 <section class="stats">
-  <div class="reveal">
+  <div>
     <div class="stat-number" data-count="14">0</div>
     <div class="stat-label">Years since Lincoln High last claimed a state robotics title.</div>
   </div>
-  <div class="reveal" data-delay="1">
+  <div>
     <div class="stat-number" data-count="214">0</div>
     <div class="stat-label">Final point total — sixteen more than Central Prep in the championship match.</div>
   </div>
-  <div class="reveal" data-delay="2">
+  <div>
     <div class="stat-number" data-count="7">0</div>
     <div class="stat-label">Seed the team entered the tournament with before upsetting three higher-ranked squads.</div>
   </div>
 </section>
 
 <!-- ============ FEATURE STORY ============ -->
-<section class="section" id="news">
-  <div class="reveal">
+<section class="section " id="news">
+  <div>
     <div class="section-flag">
       <span class="name">News</span>
       <span class="rule"></span>
@@ -1078,11 +1023,11 @@
 
   <div class="feature">
     <!-- EDIT: replace with real photo -->
-    <div class="feature-media reveal" data-delay="1">
+    <div class="feature-media " >
       <div class="photo-frame"><span>Replace with photo</span></div>
     </div>
 
-    <div class="feature-body reveal" data-delay="2">
+    <div class="feature-body " >
       <h2><a href="articles/article-2.html">Robotics team clinches state title after <em>fourteen-year drought.</em></a></h2>
       <p class="deck">A seventh-seed run, three upsets, and a last-second autonomous routine that held its line down to the final pixel.</p>
 
@@ -1106,7 +1051,7 @@
 
 <!-- ============ HIGHLIGHTS GRID ============ -->
 <section class="section" id="arts">
-  <div class="reveal">
+  <div>
     <div class="section-flag">
       <span class="name">This Week</span>
       <span class="rule"></span>
@@ -1122,7 +1067,7 @@
        story-card-narrow   = 4 of 12 columns -->
   <div class="highlights-grid">
 
-    <article class="story-card story-card-featured reveal" data-delay="1">
+    <article class="story-card story-card-featured " >
       <div>
         <div class="story-kicker">Campus · Dining</div>
         <h3><a href="articles/article-3.html">Cafeteria adds vegan Taco Tuesday after 412-signature petition.</a></h3>
@@ -1134,28 +1079,28 @@
       </div>
     </article>
 
-    <article class="story-card story-card-wide reveal" data-delay="2">
+    <article class="story-card story-card-wide " >
       <div class="story-kicker">Arts</div>
       <h3><a href="articles/article-4.html">40-foot mural unveiled outside the library celebrates seventy years of alumni.</a></h3>
       <p class="body">Art students spent six weekends painting the mural in the east wing courtyard, which depicts local landmarks and notable graduates. Principal Ortega called it "a love letter to this school's last seven decades."</p>
       <div class="meta">By <strong>Noor Haddad</strong> · 3 min · April 14</div>
     </article>
 
-    <article class="story-card story-card-narrow reveal" data-delay="3">
+    <article class="story-card story-card-narrow " >
       <div class="story-kicker">Theater</div>
       <h3><a href="articles/article-5.html">Drama club to stage 1980s roller-rink Twelfth Night.</a></h3>
       <p class="body">Director Ms. Kaplan says casting will be open to all grades, with auditions the first week of September.</p>
       <div class="meta">By <strong>Ethan Brooks</strong> · April 12</div>
     </article>
 
-    <article class="story-card story-card-half reveal" data-delay="4">
+    <article class="story-card story-card-half ">
       <div class="story-kicker">Clubs</div>
       <h3><a href="articles/article-6.html">Chess club doubles its membership after a streamed tournament goes viral.</a></h3>
       <p class="body">Once a quiet Tuesday-afternoon gathering of a dozen regulars, Room 204 now fills with forty-two players every week. Club president Daniel Kim credits February's streamed tournament for the surge.</p>
       <div class="meta">By <strong>Marcus Liu</strong> · 5 min read · April 10</div>
     </article>
 
-    <article class="story-card story-card-half reveal" data-delay="5">
+    <article class="story-card story-card-half ">
       <div class="story-kicker">Science & Tech</div>
       <h3><a href="articles/article-7.html">Physics lab equipment arrives, four years after it was first requested.</a></h3>
       <p class="body">The department finally unboxed spectrometers, a digital oscilloscope, and a Van de Graaff generator this week. AP Physics students will use the gear on their final project in May.</p>
@@ -1167,7 +1112,7 @@
 
 <!-- ============ PULL QUOTE ============ -->
 <!-- EDIT: standout quote from any story -->
-<section class="pullquote-section reveal">
+<section class="pullquote-section ">
   <div class="pullquote-rule"></div>
   <p class="pullquote-text">I thought we were done. Then our drive coach told us to breathe, and we went out and ran the cleanest match of the season.</p>
   <div class="pullquote-cite">— Maya Chen, Robotics Captain</div>
@@ -1175,7 +1120,7 @@
 
 <!-- ============ OPINION ============ -->
 <section class="section" id="opinion">
-  <div class="reveal">
+  <div>
     <div class="section-flag">
       <span class="name">Opinion</span>
       <span class="rule"></span>
@@ -1186,21 +1131,21 @@
 
   <!-- EDIT: each column is one editorial or opinion piece -->
   <div class="opinion-grid">
-    <article class="column reveal">
+    <article class="column ">
       <div class="column-kicker">Editorial Board</div>
       <h3><a href="articles/article-8.html">Later start times are <em>overdue.</em></a></h3>
       <p class="dek">The research has been clear for over a decade. It's time the district stopped treating an 8:30 start as controversial and started treating it as obvious.</p>
       <div class="author">The Editorial Board · April 18</div>
     </article>
 
-    <article class="column reveal" data-delay="1">
+    <article class="column " >
       <div class="column-kicker">Column</div>
       <h3><span class="surname">Romano</span><a href="articles/article-9.html">Bring back the <em>senior picnic.</em></a></h3>
       <p class="dek">Every class before ours had one. The tradition didn't end because students stopped enjoying it. It ended because nobody rebooked the park.</p>
       <div class="author">Isabel Romano '26 · April 17</div>
     </article>
 
-    <article class="column reveal" data-delay="2">
+    <article class="column " >
       <div class="column-kicker">Column</div>
       <h3><span class="surname">Park</span><a href="articles/article-10.html">Why I stopped <em>reading the comments.</em></a></h3>
       <p class="dek">For most of sophomore year I read every comment on every post. Quitting the scroll gave me back my weekends — and, somehow, my sense of humor.</p>
@@ -1211,7 +1156,7 @@
 
 <!-- ============ SPORTS ============ -->
 <section class="section" id="sports">
-  <div class="reveal">
+  <div>
     <div class="section-flag">
       <span class="name">Sports</span>
       <span class="rule"></span>
@@ -1222,7 +1167,7 @@
   </div>
 
   <div class="sports-layout">
-    <article class="sports-main reveal">
+    <article class="sports-main ">
       <!-- EDIT: sports photo -->
       <div class="feature-media">
         <div class="photo-frame"><span>Replace with photo</span></div>
@@ -1245,7 +1190,7 @@
     </article>
 
     <!-- EDIT: scoreboard — add/edit game results. Use class="win", "loss", or "tie". -->
-    <aside class="reveal" data-delay="1">
+    <aside>
       <div class="scoreboard">
         <div class="scoreboard-header">
           <span>Scoreboard</span>
@@ -1310,14 +1255,14 @@
 <section class="info-strip">
 
   <!-- EDIT: weather -->
-  <div class="info-card reveal">
+  <div class="info-card ">
     <h4>Today's Weather</h4>
     <div class="temp-display">20<sup>°C</sup></div>
     <p>Sunny. Light breeze from the northwest. High of 20, low of 14. Chance of rain: 0%.</p>
   </div>
 
   <!-- EDIT: upcoming calendar -->
-  <div class="info-card reveal" data-delay="1">
+  <div class="info-card " >
     <h4>This Week</h4>
     <ul>
       <li><span>Spring Musical auditions</span><strong>Mon</strong></li>
@@ -1328,7 +1273,7 @@
   </div>
 
   <!-- EDIT: join us / contact info -->
-  <div class="info-card reveal" data-delay="2">
+  <div class="info-card " >
     <h4>Join The Green Valley Observer</h4>
     <p>Reporters, photographers, designers, and cartoonists wanted. Tuesdays at 3:45 pm in Room 117.</p>
     <p style="margin-top: 14px;"><strong style="color: var(--ink); font-family: 'Lora', serif; letter-spacing: 0; text-transform: none; font-size: 14px;">thesun@lincolnhigh.edu</strong></p>
@@ -1347,20 +1292,6 @@
 
 <!-- ============ ANIMATION SCRIPTS ============ -->
 <script>
-  // Scroll reveal — elements with class="reveal" fade in when in view
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -120px 0px'
-  });
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
   // Counter animation — numbers with data-count count up from 0
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
