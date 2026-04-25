@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!--
+===========================================================
+  HOW TO EDIT THIS ARTICLE (in VS Code)
+===========================================================
+  Look for the <!-- EDIT: ... --> comments — they mark
+  every section you need to fill in.
+
+  SECTIONS TO EDIT:
+  1. <title> tag — browser tab name
+  2. .article-kicker — section label (e.g. "Campus · Dining")
+  3. .article-headline — the main headline
+  4. .article-deck — the subheadline / summary sentence
+  5. .byline — author name, role, and date
+  6. .article-photo — replace with a real photo if available
+  7. .article-caption — photo caption
+  8. .article-body — the paragraphs of the article
+
+  DUPLICATE THIS FILE for each new article. Rename the copy
+  to match the href in index.html (e.g. vegan-taco-tuesday.html).
+===========================================================
+-->
+
+<!-- EDIT: browser tab title -->
+<title>Article Title — The Green Valley Observer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+  /* ============ DESIGN TOKENS ============ */
+  :root {
+    --paper: #ffffff;
+    --paper-raise: #f5f3eb;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #7a7568;
+    --rule: #1a1a1a;
+    --rule-soft: #c9c3b1;
+    --accent: #8b1a1a;
+    --accent-warm: #b8860b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+
+  /* ============ NAVIGATION ============ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    isolation: isolate;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+      0 1px 0 0 rgba(26, 26, 26, 0.06),
+      0 8px 32px rgba(26, 26, 26, 0.05);
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+  }
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .nav.scrolled {
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 1px 0 0 rgba(26, 26, 26, 0.08),
+      0 12px 40px rgba(26, 26, 26, 0.06);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-brand:hover { opacity: 0.75; }
+  .nav-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); }
+  .nav-back::before {
+    content: '←';
+    font-size: 16px;
+    font-family: Georgia, serif;
+  }
+  .nav-date {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ============ ARTICLE HEADER ============ */
+  .article-header {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 70px 40px 0;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  }
+
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .article-kicker {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    display: inline-block;
+    padding: 4px 10px;
+    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .article-headline {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .article-headline em {
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .article-deck {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    max-width: 60ch;
+  }
+
+  /* ============ BYLINE ============ */
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    margin-bottom: 48px;
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .byline-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .byline strong { color: var(--ink); font-weight: 600; }
+  .byline-meta {
+    display: flex;
+    gap: 20px;
+    margin-left: auto;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ============ ARTICLE PHOTO ============ */
+  .article-photo-wrap {
+    max-width: 800px;
+    margin: 0 auto 48px;
+    padding: 0 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  }
+  .article-photo {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--paper-raise);
+    border: 1px solid var(--rule-soft);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .article-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .article-caption {
+    margin-top: 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ============ ARTICLE BODY ============ */
+  .article-body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+  }
+
+  .article-body p {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  /* Drop cap on first paragraph */
+  .article-body p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 76px;
+    float: left;
+    line-height: 0.85;
+    margin: 8px 12px 0 0;
+    color: var(--accent);
+  }
+
+  /* Subheadings within the article */
+  .article-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 48px 0 18px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  /* Pull quote within the body */
+  .article-body blockquote {
+    margin: 40px 0;
+    padding: 0 0 0 28px;
+    border-left: 4px solid var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+  .article-body blockquote cite {
+    display: block;
+    margin-top: 12px;
+    font-family: 'Oswald', sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ============ ARTICLE DIVIDER ============ */
+  .article-divider {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px;
+    border: none;
+    border-top: 1px solid var(--rule-soft);
+    margin-bottom: 60px;
+  }
+
+  /* ============ RELATED ARTICLES ============ */
+  .related {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+  .related-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 600;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .related-card {
+    padding-top: 16px;
+    border-top: 2px solid var(--rule-soft);
+    text-decoration: none;
+    color: inherit;
+    transition: border-top-color 0.2s;
+  }
+  .related-card:hover { border-top-color: var(--accent); }
+  .related-card .kicker {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .related-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+  .related-card:hover h3 { color: var(--accent); }
+  .related-card .meta {
+    margin-top: 10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 40px 40px;
+    text-align: center;
+    border-top: 4px double var(--rule);
+  }
+  .footer-brand {
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: 54px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .footer-meta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    line-height: 1.8;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    .nav-inner { padding: 10px 20px; }
+    .nav-date { display: none; }
+    .article-header,
+    .article-photo-wrap,
+    .article-body,
+    .related { padding-left: 20px; padding-right: 20px; }
+    .article-headline { font-size: clamp(30px, 6vw, 48px); }
+    .article-deck { font-size: 18px; }
+    .article-body p { font-size: 16px; }
+    .related-grid { grid-template-columns: 1fr; }
+    .byline-meta { display: none; }
+    .footer { padding: 50px 20px; }
+  }
+
+  /* ============ MOTION PREFERENCES ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .article-header, .article-photo-wrap, .article-body { opacity: 1; transform: none; }
+  }
+
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <!-- EDIT: update href to point back to your index.html -->
+    <a href="../index.html" class="nav-brand">The Green Valley Observer</a>
+    <a href="../index.html" class="nav-back">Back to Front Page</a>
+    <!-- EDIT: update the date -->
+    <div class="nav-date">Monday, April 20, 2026</div>
+  </div>
+</nav>
+
+<!-- ============ ARTICLE HEADER ============ -->
+<header class="article-header">
+
+  <!-- EDIT: section label e.g. "Campus · Dining", "Arts", "Science & Tech" -->
+  <div class="article-kicker">Campus · Dining</div>
+
+  <!-- EDIT: the article headline -->
+  <h1 class="article-headline">Cafeteria adds vegan Taco Tuesday after <em>412-signature petition.</em></h1>
+
+  <!-- EDIT: one or two sentence summary of the article -->
+  <p class="article-deck">Food Services will debut a fully vegan taco bar every Tuesday starting next month, including jackfruit carnitas, lentil chorizo, and cashew crema.</p>
+
+  <!-- EDIT: author initials, name, role, date, read time -->
+  <div class="byline">
+    <div class="byline-avatar">PR</div>
+    <div>
+      By <strong>Priya Rao</strong> · Staff Reporter<br>
+      <span style="color: var(--ink-mute); font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">April 15, 2026</span>
+    </div>
+    <div class="byline-meta">
+      <span>4 min read</span>
+      <span>Issue 24</span>
+    </div>
+  </div>
+
+</header>
+
+<!-- ============ ARTICLE PHOTO ============ -->
+<div class="article-photo-wrap">
+  <!-- EDIT: replace the div below with <img src="../images/your-photo.jpg" alt="..."> -->
+  <div class="article-photo">Replace with photo</div>
+  <!-- EDIT: photo caption and credit -->
+  <p class="article-caption">The cafeteria's new vegan station will open every Tuesday beginning next month. — Photo by Sam Patel</p>
+</div>
+
+<!-- ============ ARTICLE BODY ============ -->
+<article class="article-body">
+
+  <!-- EDIT: replace these paragraphs with the full article text -->
+  <p>Food Services will debut a fully vegan taco bar every Tuesday starting next month, featuring jackfruit carnitas, lentil chorizo, and cashew crema. The move follows a 412-signature petition circulated by the student environmental club over the past six weeks.</p>
+
+  <p>Director Alan Whitlock said the department was "moved by the scale of the response" and is now considering expanding plant-based options beyond Taco Tuesday. "This is the strongest student feedback we've received on a menu change in at least five years," Whitlock said. "We're listening."</p>
+
+  <!-- EDIT: use <blockquote> for standout quotes -->
+  <blockquote>
+    We expected maybe a hundred signatures. We had to keep scrolling.
+    <cite>— Maria Santos, Environmental Club President</cite>
+  </blockquote>
+
+  <p>The petition was started in February by Environmental Club president Maria Santos, a junior, after the club screened a documentary on food sustainability during their weekly meeting. Within the first 48 hours the petition had cleared two hundred signatures.</p>
+
+  <!-- EDIT: use <h2> to break up longer articles into sections -->
+  <h2>What's on the menu</h2>
+
+  <p>The vegan taco bar will offer three rotating proteins each week — jackfruit carnitas, lentil chorizo, and a seasonal vegetable option — alongside house-made cashew crema, pickled jalapeños, and fresh salsa. All items will be clearly labeled and prepared on a dedicated surface to avoid cross-contamination.</p>
+
+  <p>Santos said the club plans to attend the first Taco Tuesday in force. "We want to show the cafeteria this is real demand," she said. "If the numbers are there, maybe it becomes permanent."</p>
+
+</article>
+
+<hr class="article-divider">
+
+<!-- ============ RELATED ARTICLES ============ -->
+<!-- EDIT: link to other articles in the same issue -->
+<section class="related">
+  <div class="related-label">More from this issue</div>
+  <div class="related-grid">
+
+    <a href="chess-club-viral.html" class="related-card">
+      <div class="kicker">Clubs</div>
+      <h3>Chess club doubles its membership after a streamed tournament goes viral.</h3>
+      <div class="meta">By Marcus Liu · April 10</div>
+    </a>
+
+    <a href="physics-lab-equipment.html" class="related-card">
+      <div class="kicker">Science & Tech</div>
+      <h3>Physics lab equipment arrives, four years after it was first requested.</h3>
+      <div class="meta">By Ashley Kim · April 8</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<!-- EDIT: update with your newspaper name and details -->
+<footer class="footer">
+  <div class="footer-brand">The Green Valley Observer</div>
+  <div class="footer-tagline">Independent Since 2026</div>
+  <div class="footer-meta">
+    Room 117 · Lincoln High School · thesun@lincolnhigh.edu<br>
+    © 2026 The Green Valley Observer · All rights reserved
+  </div>
+</footer>
+
+<!-- ============ NAV SCROLL SCRIPT ============ -->
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+</script>
+
+</body>
+</html>

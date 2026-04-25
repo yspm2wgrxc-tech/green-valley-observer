@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sun — Independent Student Journalism</title>
+
+<!--
+===========================================================
+  HOW TO EDIT THIS FILE (in VS Code)
+===========================================================
+  All text lives between <tags>. Look for the <!-- EDIT: ... -->
+  comments — they mark every editable section. Change the words,
+  save the file, refresh your browser.
+
+  TO SWAP IN REAL PHOTOS:
+    Find any <div class="photo-frame">...</div> block and replace
+    its contents with: <img src="images/your-photo.jpg" alt="...">
+    In VS Code, right-click an image in the sidebar and choose
+    "Copy Relative Path" to get the correct path.
+
+  The file is published as read-only — viewers cannot edit it.
+===========================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- UnifrakturMaguntia = blackletter for masthead (NYT-inspired)
+     Playfair Display = display serif for headlines (Cheltenham-inspired)
+     Lora = body serif (Georgia-like, refined)
+     Oswald = all-caps labels and section headers -->
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ DESIGN TOKENS ============ */
+  :root {
+    --paper: #ffffff;          /* pure white */
+    --paper-raise: #f5f3eb;    /* slightly darker for cards */
+    --ink: #1a1a1a;            /* near-black body ink */
+    --ink-soft: #4a4a4a;       /* secondary text */
+    --ink-mute: #7a7568;       /* captions, labels */
+    --rule: #1a1a1a;           /* strong dividers */
+    --rule-soft: #c9c3b1;      /* hairline dividers */
+    --accent: #8b1a1a;         /* deep editorial red (section flags) */
+    --accent-warm: #b8860b;    /* dark gold for subtle highlights */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  /* ============ NAVIGATION (Frosted Glass) ============
+     Transparent white tint + heavy backdrop blur + inner highlights for depth. */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    isolation: isolate;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+      0 1px 0 0 rgba(26, 26, 26, 0.06),
+      0 8px 32px rgba(26, 26, 26, 0.05);
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  /* subtle sheen across the top half */
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .nav.scrolled {
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 1px 0 0 rgba(26, 26, 26, 0.08),
+      0 12px 40px rgba(26, 26, 26, 0.06);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-date {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ============ MASTHEAD (the iconic newspaper nameplate) ============ */
+  .masthead {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 40px 0;
+    text-align: center;
+  }
+  .masthead-flourish {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .masthead-flourish::before,
+  .masthead-flourish::after {
+    content: '◆';
+    margin: 0 16px;
+    color: var(--ink-soft);
+    font-size: 10px;
+    vertical-align: middle;
+  }
+  .masthead-title {
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: clamp(64px, 12vw, 160px);
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    text-rendering: optimizeLegibility;
+  }
+  .masthead-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+
+  /* the dateline strip under the masthead */
+  .dateline {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dateline .center-motto {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 1px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 40px 40px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-lead {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  }
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: inline-block;
+    padding: 4px 10px;
+    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 5.5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 700;
+  }
+  .hero-deck {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    max-width: 36ch;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+  .hero-meta div span {
+    display: block;
+    color: var(--ink-mute);
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .hero-meta strong { color: var(--ink); font-weight: 600; }
+
+  .hero-side {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+  }
+  .hero-photo {
+    aspect-ratio: 4/5;
+    background: var(--paper-raise);
+    border: 1px solid var(--rule-soft);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-caption {
+    margin-top: 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ REVEAL-ON-SCROLL BASE ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal[data-delay="1"] { transition-delay: 0.15s; }
+  .reveal[data-delay="2"] { transition-delay: 0.3s; }
+  .reveal[data-delay="3"] { transition-delay: 0.45s; }
+  .reveal[data-delay="4"] { transition-delay: 0.6s; }
+  .reveal[data-delay="5"] { transition-delay: 0.75s; }
+
+  /* ============ STATS BAR ============ */
+  .stats {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    max-width: 26ch;
+  }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-flag {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .section-flag .name {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 7px 16px;
+  }
+  .section-flag .rule {
+    flex: 1;
+    height: 2px;
+    background: var(--ink);
+  }
+  .section-flag .accent {
+    width: 40px;
+    height: 6px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+    max-width: 22ch;
+  }
+  .section-title em { font-style: italic; font-weight: 700; }
+  .section-deck {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    line-height: 1.5;
+    margin-bottom: 48px;
+  }
+
+  /* ============ FEATURE STORY ============ */
+  .feature {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .feature-media {
+    aspect-ratio: 4/5;
+    background: var(--paper-raise);
+    border: 1px solid var(--rule-soft);
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-frame {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    position: relative;
+    background: var(--paper-raise);
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid var(--rule-soft);
+    background: var(--paper-raise);
+  }
+  .photo-frame span {
+    position: relative;
+    z-index: 1;
+    background: var(--paper-raise);
+    padding: 6px 14px;
+    border: 1px solid var(--rule-soft);
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .feature-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin-bottom: 20px;
+  }
+  .feature-body h2 em { font-style: italic; font-weight: 700; }
+  .feature-body .deck {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: 26px;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    margin-bottom: 30px;
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .byline-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .byline strong { color: var(--ink); font-weight: 600; }
+  .feature-body .body-text p {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .feature-body .body-text p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 68px;
+    float: left;
+    line-height: 0.85;
+    margin: 6px 10px 0 0;
+    color: var(--accent);
+  }
+
+  /* ============ HIGHLIGHTS GRID ============ */
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+  }
+  .story-card {
+    padding-top: 20px;
+    border-top: 3px solid var(--ink);
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .story-card.in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                border-top-color 0.3s;
+  }
+  .story-card[data-delay="1"].in { transition-delay: 0.1s; }
+  .story-card[data-delay="2"].in { transition-delay: 0.2s; }
+  .story-card[data-delay="3"].in { transition-delay: 0.3s; }
+  .story-card[data-delay="4"].in { transition-delay: 0.4s; }
+  .story-card[data-delay="5"].in { transition-delay: 0.5s; }
+  .story-card:hover { border-top-color: var(--accent); }
+  .story-card-wide { grid-column: span 8; }
+  .story-card-narrow { grid-column: span 4; }
+  .story-card-half { grid-column: span 6; }
+  .story-card-featured {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    padding-top: 0;
+    border-top: none;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--rule-soft);
+    margin-bottom: 12px;
+  }
+
+  .story-kicker {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .story-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .story-card-featured h3 {
+    font-size: clamp(30px, 3.5vw, 44px);
+    line-height: 1.08;
+  }
+  .story-card-wide h3 { font-size: 32px; }
+  .story-card p.body {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .story-card .meta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .story-card .meta strong { color: var(--ink); font-weight: 500; }
+
+  .story-card-featured .feature-photo {
+    aspect-ratio: 4/3;
+    background: var(--paper-raise);
+    border: 1px solid var(--rule-soft);
+    overflow: hidden;
+  }
+
+  /* ============ PULL QUOTE ============ */
+  .pullquote-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pullquote-rule {
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    margin: 0 auto 30px;
+  }
+  .pullquote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(26px, 3.5vw, 44px);
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 30px;
+    letter-spacing: -0.005em;
+  }
+  .pullquote-text::before {
+    content: '"';
+    display: inline;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pullquote-text::after {
+    content: '"';
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pullquote-cite {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ============ OPINION ============ */
+  .opinion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .column {
+    padding-top: 24px;
+    border-top: 3px solid var(--ink);
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .column.in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                border-top-color 0.3s;
+  }
+  .column[data-delay="1"].in { transition-delay: 0.1s; }
+  .column[data-delay="2"].in { transition-delay: 0.2s; }
+  .column:hover { border-top-color: var(--accent); }
+  .column-kicker {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .column h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .column h3 em { font-style: italic; font-weight: 700; }
+  .column h3 .surname {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .column h3 .surname::after {
+    content: '|';
+    margin-left: 8px;
+    color: var(--rule-soft);
+  }
+  .column .dek {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .column .author {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ============ SPORTS ============ */
+  .sports-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+  .sports-main .feature-media {
+    aspect-ratio: 16/10;
+    margin-bottom: 24px;
+  }
+  .sports-main h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 3.5vw, 40px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+  .sports-main h2 em { font-style: italic; font-weight: 700; }
+  .sports-main .body-text { column-count: 2; column-gap: 28px; column-rule: 1px solid var(--rule-soft); }
+  .sports-main .body-text p {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 14px;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .sports-main .body-text p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 54px;
+    float: left;
+    line-height: 0.9;
+    margin: 4px 8px 0 0;
+    color: var(--accent);
+  }
+
+  .scoreboard {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+  }
+  .scoreboard-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d7002c;
+    box-shadow: 0 0 8px rgba(215, 0, 44, 0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .scoreboard-list { list-style: none; }
+  .scoreboard-list li {
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 14px;
+    align-items: center;
+    border-bottom: 1px solid var(--rule-soft);
+    transition: background 0.2s;
+  }
+  .scoreboard-list li:hover { background: var(--paper-raise); }
+  .scoreboard-list li:last-child { border-bottom: none; }
+  .sport-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .sport-vs {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  .result {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .result.win { color: #2a7530; }
+  .result.loss { color: #8b1a1a; }
+  .result.tie { color: var(--ink-soft); }
+  .result-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--paper-raise);
+    color: var(--ink-mute);
+    letter-spacing: 1.5px;
+    border: 1px solid var(--rule-soft);
+  }
+
+  /* ============ INFO STRIP ============ */
+  .info-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .info-card {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    border-top: 4px solid var(--accent);
+    padding: 26px;
+    min-height: 200px;
+  }
+  .info-card h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .temp-display {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .temp-display sup {
+    font-size: 26px;
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+  .info-card ul { list-style: none; }
+  .info-card li {
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--rule-soft);
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .info-card li:last-child { border-bottom: none; }
+  .info-card li strong {
+    color: var(--ink);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .info-card p {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 40px 40px;
+    text-align: center;
+    border-top: 4px double var(--rule);
+  }
+  .footer-brand {
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: 54px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .footer-meta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    line-height: 1.8;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    .nav-inner { padding: 10px 20px; }
+    .nav-links { display: none; }
+    .masthead { padding: 28px 20px 0; }
+    .dateline { padding: 12px 20px; font-size: 10px; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 40px 20px;
+      gap: 40px;
+    }
+    .section, .stats, .info-strip, .footer { padding: 50px 20px; }
+    .stats { grid-template-columns: 1fr; gap: 32px; }
+    .info-strip { grid-template-columns: 1fr; }
+    .feature, .sports-layout { grid-template-columns: 1fr; gap: 30px; }
+    .highlights-grid { grid-template-columns: 1fr; gap: 28px; }
+    .story-card-wide, .story-card-narrow, .story-card-half { grid-column: auto; }
+    .story-card-featured { grid-template-columns: 1fr; grid-column: auto; }
+    .opinion-grid { grid-template-columns: 1fr; gap: 32px; }
+    .sports-main .body-text { column-count: 1; }
+  }
+
+  /* ============ HEADLINE LINKS ============ */
+  .hero-title a,
+  .feature-body h2 a,
+  .story-card h3 a,
+  .column h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-title a:hover,
+  .feature-body h2 a:hover,
+  .story-card h3 a:hover,
+  .column h3 a:hover {
+    color: var(--accent);
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal, .hero-lead, .hero-side { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">The Sun</div>
+    <!-- EDIT: section links — anchors to the sections below -->
+    <ul class="nav-links">
+      <li><a href="#news">News</a></li>
+      <li><a href="#opinion">Opinion</a></li>
+      <li><a href="#sports">Sports</a></li>
+      <li><a href="#arts">Arts</a></li>
+      <li><a href="#science">Science</a></li>
+    </ul>
+    <div class="nav-date">Issue 24 · Vol. LXXIII</div>
+  </div>
+</nav>
+
+<!-- ============ MASTHEAD ============ -->
+<!-- EDIT: the iconic NYT-style blackletter nameplate. Change the school name,
+     tagline, and flourish text here. -->
+<header class="masthead">
+  <div class="masthead-flourish">Lincoln High School · Established 1952</div>
+  <h1 class="masthead-title">The Lincoln Sun</h1>
+  <div class="masthead-tagline">"All the news a student could use."</div>
+</header>
+
+<!-- EDIT: dateline — volume number, date, weather -->
+<div class="dateline">
+  <span>Vol. LXXIII · No. 24</span>
+  <span class="center-motto">Independent Since 1952</span>
+  <span>Monday, April 20, 2026 · 54°F</span>
+</div>
+
+<!-- ============ HERO ============ -->
+<!-- EDIT: the top story of this issue. The hero layout is split — story on left,
+     photo on right with caption. -->
+<section class="hero">
+  <div class="hero-lead">
+    <div class="hero-eyebrow">Top Story · News</div>
+    <h2 class="hero-title"><a href="articles/article-1.html">After fourteen years, the drought <em>ends.</em></a></h2>
+    <p class="hero-deck">The Iron Eagles entered as the seventh seed, rewrote half their code in the pit, and left Riverside with the state championship trophy.</p>
+    <div class="hero-meta">
+      <div>
+        <span>Written by</span>
+        <strong>Jordan Alvarez</strong>
+      </div>
+      <div>
+        <span>Reading time</span>
+        <strong>6 minutes</strong>
+      </div>
+      <div>
+        <span>Published</span>
+        <strong>April 16, 2026</strong>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <!-- EDIT: replace with <img src="images/photo.jpg" alt="..."> -->
+    <div class="hero-photo">
+      <div class="photo-frame"><span>Replace with photo</span></div>
+    </div>
+    <p class="hero-caption">Senior captain Maya Chen lifts the state trophy after the Iron Eagles' come-from-behind win in Riverside on Saturday. — Photo by Sam Patel</p>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<!-- EDIT: three standout numbers from the top story. Counter animates on scroll. -->
+<section class="stats">
+  <div class="reveal">
+    <div class="stat-number" data-count="14">0</div>
+    <div class="stat-label">Years since Lincoln High last claimed a state robotics title.</div>
+  </div>
+  <div class="reveal" data-delay="1">
+    <div class="stat-number" data-count="214">0</div>
+    <div class="stat-label">Final point total — sixteen more than Central Prep in the championship match.</div>
+  </div>
+  <div class="reveal" data-delay="2">
+    <div class="stat-number" data-count="7">0</div>
+    <div class="stat-label">Seed the team entered the tournament with before upsetting three higher-ranked squads.</div>
+  </div>
+</section>
+
+<!-- ============ FEATURE STORY ============ -->
+<section class="section" id="news">
+  <div class="reveal">
+    <div class="section-flag">
+      <span class="name">News</span>
+      <span class="rule"></span>
+      <span class="accent"></span>
+    </div>
+    <h2 class="section-title">A last-minute <em>code patch.</em></h2>
+    <p class="section-deck">What looked like elimination in the semifinals became a championship run, engineered inside the pit between rounds.</p>
+  </div>
+
+  <div class="feature">
+    <!-- EDIT: replace with real photo -->
+    <div class="feature-media reveal" data-delay="1">
+      <div class="photo-frame"><span>Replace with photo</span></div>
+    </div>
+
+    <div class="feature-body reveal" data-delay="2">
+      <h2><a href="articles/article-2.html">Robotics team clinches state title after <em>fourteen-year drought.</em></a></h2>
+      <p class="deck">A seventh-seed run, three upsets, and a last-second autonomous routine that held its line down to the final pixel.</p>
+
+      <div class="byline">
+        <div class="byline-avatar">JA</div>
+        <div>
+          By <strong>Jordan Alvarez</strong> · Staff Reporter<br>
+          <span style="color: var(--ink-mute);">Published April 16, 2026 · Updated April 18</span>
+        </div>
+      </div>
+
+      <!-- EDIT: body paragraphs -->
+      <div class="body-text">
+        <p>It took fourteen years, three missed semifinals, and one last-second software patch, but the Lincoln High Iron Eagles are finally bringing home the state championship trophy. The robotics team defeated Central Prep 214–198 in a match decided in the final seven seconds of autonomous play.</p>
+        <p>"We rewrote half the targeting code in the pit between rounds," said team captain Maya Chen, a senior. "I thought we were done. Then our drive coach told us to breathe, and we went out and ran the cleanest match of the season."</p>
+        <p>The Iron Eagles entered the tournament as the seventh seed and pulled upsets over three higher-ranked teams en route to the final. Coach Delia Morrison, in her ninth year leading the program, called the run "the most unlikely thing I've ever watched on a competition floor."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIGHLIGHTS GRID ============ -->
+<section class="section" id="arts">
+  <div class="reveal">
+    <div class="section-flag">
+      <span class="name">This Week</span>
+      <span class="rule"></span>
+      <span class="accent"></span>
+    </div>
+    <h2 class="section-title">Campus <em>highlights.</em></h2>
+  </div>
+
+  <!-- EDIT: each story-card is one shorter story. Classes control grid width:
+       story-card-featured = full width with photo
+       story-card-wide     = 8 of 12 columns
+       story-card-half     = 6 of 12 columns
+       story-card-narrow   = 4 of 12 columns -->
+  <div class="highlights-grid">
+
+    <article class="story-card story-card-featured reveal" data-delay="1">
+      <div>
+        <div class="story-kicker">Campus · Dining</div>
+        <h3><a href="articles/article-3.html">Cafeteria adds vegan Taco Tuesday after 412-signature petition.</a></h3>
+        <p class="body">Food Services will debut a fully vegan taco bar every Tuesday starting next month, including jackfruit carnitas, lentil chorizo, and cashew crema. Director Alan Whitlock said the department was "moved by the scale of the response" and is considering additional plant-based options at the register.</p>
+        <div class="meta">By <strong>Priya Rao</strong> · 4 min read · April 15, 2026</div>
+      </div>
+      <div class="feature-photo">
+        <div class="photo-frame"><span>Replace with photo</span></div>
+      </div>
+    </article>
+
+    <article class="story-card story-card-wide reveal" data-delay="2">
+      <div class="story-kicker">Arts</div>
+      <h3><a href="articles/article-4.html">40-foot mural unveiled outside the library celebrates seventy years of alumni.</a></h3>
+      <p class="body">Art students spent six weekends painting the mural in the east wing courtyard, which depicts local landmarks and notable graduates. Principal Ortega called it "a love letter to this school's last seven decades."</p>
+      <div class="meta">By <strong>Noor Haddad</strong> · 3 min · April 14</div>
+    </article>
+
+    <article class="story-card story-card-narrow reveal" data-delay="3">
+      <div class="story-kicker">Theater</div>
+      <h3><a href="articles/article-5.html">Drama club to stage 1980s roller-rink Twelfth Night.</a></h3>
+      <p class="body">Director Ms. Kaplan says casting will be open to all grades, with auditions the first week of September.</p>
+      <div class="meta">By <strong>Ethan Brooks</strong> · April 12</div>
+    </article>
+
+    <article class="story-card story-card-half reveal" data-delay="4">
+      <div class="story-kicker">Clubs</div>
+      <h3><a href="articles/article-6.html">Chess club doubles its membership after a streamed tournament goes viral.</a></h3>
+      <p class="body">Once a quiet Tuesday-afternoon gathering of a dozen regulars, Room 204 now fills with forty-two players every week. Club president Daniel Kim credits February's streamed tournament for the surge.</p>
+      <div class="meta">By <strong>Marcus Liu</strong> · 5 min read · April 10</div>
+    </article>
+
+    <article class="story-card story-card-half reveal" data-delay="5">
+      <div class="story-kicker">Science & Tech</div>
+      <h3><a href="articles/article-7.html">Physics lab equipment arrives, four years after it was first requested.</a></h3>
+      <p class="body">The department finally unboxed spectrometers, a digital oscilloscope, and a Van de Graaff generator this week. AP Physics students will use the gear on their final project in May.</p>
+      <div class="meta">By <strong>Ashley Kim</strong> · 4 min read · April 8</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ PULL QUOTE ============ -->
+<!-- EDIT: standout quote from any story -->
+<section class="pullquote-section reveal">
+  <div class="pullquote-rule"></div>
+  <p class="pullquote-text">I thought we were done. Then our drive coach told us to breathe, and we went out and ran the cleanest match of the season.</p>
+  <div class="pullquote-cite">— Maya Chen, Robotics Captain</div>
+</section>
+
+<!-- ============ OPINION ============ -->
+<section class="section" id="opinion">
+  <div class="reveal">
+    <div class="section-flag">
+      <span class="name">Opinion</span>
+      <span class="rule"></span>
+      <span class="accent"></span>
+    </div>
+    <h2 class="section-title">Voices from <em>the masthead.</em></h2>
+  </div>
+
+  <!-- EDIT: each column is one editorial or opinion piece -->
+  <div class="opinion-grid">
+    <article class="column reveal">
+      <div class="column-kicker">Editorial Board</div>
+      <h3><a href="articles/article-8.html">Later start times are <em>overdue.</em></a></h3>
+      <p class="dek">The research has been clear for over a decade. It's time the district stopped treating an 8:30 start as controversial and started treating it as obvious.</p>
+      <div class="author">The Editorial Board · April 18</div>
+    </article>
+
+    <article class="column reveal" data-delay="1">
+      <div class="column-kicker">Column</div>
+      <h3><span class="surname">Romano</span><a href="articles/article-9.html">Bring back the <em>senior picnic.</em></a></h3>
+      <p class="dek">Every class before ours had one. The tradition didn't end because students stopped enjoying it. It ended because nobody rebooked the park.</p>
+      <div class="author">Isabel Romano '26 · April 17</div>
+    </article>
+
+    <article class="column reveal" data-delay="2">
+      <div class="column-kicker">Column</div>
+      <h3><span class="surname">Park</span><a href="articles/article-10.html">Why I stopped <em>reading the comments.</em></a></h3>
+      <p class="dek">For most of sophomore year I read every comment on every post. Quitting the scroll gave me back my weekends — and, somehow, my sense of humor.</p>
+      <div class="author">Theo Park · April 16</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ SPORTS ============ -->
+<section class="section" id="sports">
+  <div class="reveal">
+    <div class="section-flag">
+      <span class="name">Sports</span>
+      <span class="rule"></span>
+      <span class="accent"></span>
+    </div>
+    <h2 class="section-title">Three records. <em>One afternoon.</em></h2>
+    <p class="section-deck">Saturday's invitational at Jefferson Park will go down as one of the most decorated afternoons in Lincoln track history.</p>
+  </div>
+
+  <div class="sports-layout">
+    <article class="sports-main reveal">
+      <!-- EDIT: sports photo -->
+      <div class="feature-media">
+        <div class="photo-frame"><span>Replace with photo</span></div>
+      </div>
+
+      <h2>Track breaks three school records in <em>one meet.</em></h2>
+
+      <div class="byline">
+        <div class="byline-avatar">DW</div>
+        <div>
+          By <strong>Devon Walsh</strong> · Sports Editor<br>
+          <span style="color: var(--ink-mute);">April 19, 2026</span>
+        </div>
+      </div>
+
+      <div class="body-text">
+        <p>Three school records fell in the span of two hours, and the team finished second overall among twenty-two schools. Junior Aisha Okonkwo broke the 100-meter mark that had stood since 1998, clocking an 11.62. Minutes later, the 4x400 relay shaved nearly two seconds off the previous record, and senior Marcus Liu cleared 6'4" in the high jump.</p>
+        <p>Coach Reeves said the squad has been building toward the moment since January. "These kids earned every tenth of a second," he said. "They come in at six in the morning. They do the work, and today you saw the work." The team hosts Westfield next Saturday for a dual meet that could clinch the conference title.</p>
+      </div>
+    </article>
+
+    <!-- EDIT: scoreboard — add/edit game results. Use class="win", "loss", or "tie". -->
+    <aside class="reveal" data-delay="1">
+      <div class="scoreboard">
+        <div class="scoreboard-header">
+          <span>Scoreboard</span>
+          <span class="live-dot" title="Live"></span>
+        </div>
+        <ul class="scoreboard-list">
+          <li>
+            <div>
+              <div class="sport-name">Baseball</div>
+              <div class="sport-vs">vs Northside</div>
+            </div>
+            <span class="result win">7–3</span>
+            <span class="result-tag">FT</span>
+          </li>
+          <li>
+            <div>
+              <div class="sport-name">Girls' Soccer</div>
+              <div class="sport-vs">vs Central</div>
+            </div>
+            <span class="result win">2–1</span>
+            <span class="result-tag">FT</span>
+          </li>
+          <li>
+            <div>
+              <div class="sport-name">Tennis</div>
+              <div class="sport-vs">vs Westfield</div>
+            </div>
+            <span class="result loss">3–6</span>
+            <span class="result-tag">FT</span>
+          </li>
+          <li>
+            <div>
+              <div class="sport-name">Swim</div>
+              <div class="sport-vs">Regional Invite</div>
+            </div>
+            <span class="result win">1st</span>
+            <span class="result-tag">FIN</span>
+          </li>
+          <li>
+            <div>
+              <div class="sport-name">Lacrosse</div>
+              <div class="sport-vs">vs Eastview</div>
+            </div>
+            <span class="result win">12–8</span>
+            <span class="result-tag">FT</span>
+          </li>
+          <li>
+            <div>
+              <div class="sport-name">Volleyball</div>
+              <div class="sport-vs">vs Ridgemont</div>
+            </div>
+            <span class="result loss">1–3</span>
+            <span class="result-tag">FT</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ INFO STRIP ============ -->
+<section class="info-strip">
+
+  <!-- EDIT: weather -->
+  <div class="info-card reveal">
+    <h4>Today's Weather</h4>
+    <div class="temp-display">54<sup>°F</sup></div>
+    <p>Partly cloudy. Light breeze from the northwest. High of 58, low of 41. Chance of rain: 20%.</p>
+  </div>
+
+  <!-- EDIT: upcoming calendar -->
+  <div class="info-card reveal" data-delay="1">
+    <h4>This Week</h4>
+    <ul>
+      <li><span>Spring Musical auditions</span><strong>Mon</strong></li>
+      <li><span>Earth Day cleanup</span><strong>Wed</strong></li>
+      <li><span>Girls' Soccer · Westfield</span><strong>Thu</strong></li>
+      <li><span>Junior Prom</span><strong>Fri</strong></li>
+    </ul>
+  </div>
+
+  <!-- EDIT: join us / contact info -->
+  <div class="info-card reveal" data-delay="2">
+    <h4>Join The Sun</h4>
+    <p>Reporters, photographers, designers, and cartoonists wanted. Tuesdays at 3:45 pm in Room 117.</p>
+    <p style="margin-top: 14px;"><strong style="color: var(--ink); font-family: 'Lora', serif; letter-spacing: 0; text-transform: none; font-size: 14px;">thesun@lincolnhigh.edu</strong></p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-brand">The Lincoln Sun</div>
+  <div class="footer-tagline">Independent Since 1952</div>
+  <div class="footer-meta">
+    Room 117 · Lincoln High School · thesun@lincolnhigh.edu<br>
+    © 2026 The Lincoln Sun · All rights reserved
+  </div>
+</footer>
+
+<!-- ============ ANIMATION SCRIPTS ============ -->
+<script>
+  // Scroll reveal — elements with class="reveal" fade in when in view
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -120px 0px'
+  });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Counter animation — numbers with data-count count up from 0
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const duration = 1600;
+        const startTime = performance.now();
+        const animate = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(animate);
+          else el.textContent = target.toLocaleString();
+        };
+        requestAnimationFrame(animate);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+  // Add a subtle shadow to the nav once user scrolls
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
